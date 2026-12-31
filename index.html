@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 50%, #f8e8ff 100%);
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --primary: #e11d48;
+    --primary-hover: #be123c;
+    --love-color: #d90429;
+    --thank-color: #9f1239;
+    --text-dark: #2b2d42;
+    --text-muted: #6c757d;
+    --border-soft: #fecdd3;
+    --shadow: 0 18px 40px rgba(225, 29, 72, 0.14);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 540px;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+    padding: 32px 26px 36px;
+    position: relative;
+    transition: all 0.35s ease;
+  }
+
+  /* Top Navigation Bar with Back Arrow */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    min-height: 38px;
+  }
+
+  .back-btn {
+    background: #fff1f2;
+    color: var(--primary);
+    border: 1.5px solid #fecdd3;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(225, 29, 72, 0.08);
+  }
+
+  .back-btn:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateX(-2px);
+  }
+
+  .back-btn.hidden {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .page-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    background: #ffe4e6;
+    padding: 5px 13px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+  }
+
+  /* Screen Transitions */
+  .screen {
+    display: none;
+    animation: fadeSlide 0.38s ease forwards;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeSlide {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-7px); }
+    40%, 80% { transform: translateX(7px); }
+  }
+
+  .shake {
+    animation: shake 0.36s ease;
+  }
+
+  h2, .main-text {
+    font-size: 19px;
+    line-height: 1.65;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+  }
+
+  .sub-text {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #4a4e69;
+    margin-bottom: 16px;
+  }
+
+  /* Buttons */
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    border-radius: 14px;
+    border: none;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.25);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: #fff1f2;
+    color: var(--primary);
+    border: 1.5px solid #fda4af;
+  }
+
+  .btn-secondary:hover, .btn-secondary.selected {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .btn-full {
+    width: 100%;
+    margin-top: 16px;
+  }
+
+  /* Inputs */
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border-soft);
+    background: #fffafa;
+    font-family: inherit;
+    font-size: 15.5px;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input[type="text"]:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.1);
+    background: #fff;
+  }
+
+  textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  .error-msg {
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 10px;
+    display: none;
+  }
+
+  .error-msg.show {
+    display: block;
+  }
+
+  /* Quote / Message Box */
+  .quote-box {
+    background: #fff1f2;
+    border: 1.5px dashed #fda4af;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .korbo-trigger {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    background: #ffffff;
+    padding: 8px 24px;
+    border-radius: 999px;
+    border: 2px solid var(--primary);
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 6px 15px rgba(225, 29, 72, 0.15);
+  }
+
+  .korbo-trigger:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: scale(1.04);
+  }
+
+  /* Highlight Ans Dao */
+  .highlight-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffe4e6, #fecdd3);
+    color: #be123c;
+    font-weight: 700;
+    font-size: 17px;
+    padding: 6px 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--primary);
+  }
+
+  /* Big Thank You Display */
+  .big-thank-you {
+    text-align: center;
+    padding: 24px 10px;
+  }
+
+  .big-thank-you h1 {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Page 5 Poem & Envelope */
+  .poem-box {
+    background: #fff8fa;
+    border-left: 4px solid #fb7185;
+    padding: 15px 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1.75;
+    color: #374151;
+    margin-bottom: 20px;
+    white-space: pre-line;
+  }
+
+  .envelope-wrapper {
+    position: relative;
+    background: linear-gradient(180deg, #ffe4e6 0%, #fff1f2 100%);
+    border: 2px solid #fda4af;
+    border-radius: 18px;
+    padding: 24px 18px 18px;
+    box-shadow: 0 10px 25px rgba(244, 63, 94, 0.12);
+    overflow: hidden;
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 36px;
+    background: linear-gradient(135deg, rgba(251, 113, 133, 0.28) 50%, transparent 50%),
+                linear-gradient(225deg, rgba(251, 113, 133, 0.28) 50%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .envelope-label {
+    display: block;
+    text-align: center;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--primary);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.6px;
+  }
+
+  .envelope-wrapper textarea {
+    background: rgba(255, 255, 255, 0.95);
+    min-height: 165px;
+    border: 1.5px solid #fecdd3;
+  }
+
+  .word-counter {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .word-counter span.valid {
+    color: #16a34a;
+    font-weight: 700;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: #1f2937;
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    z-index: 9999;
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1.5px solid #fb7185;
+    text-align: center;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Page 6 Finishing Typography */
+  .finishing-box {
+    text-align: center;
+    padding: 14px 8px;
+    font-weight: 400;
+    font-size: 16.5px;
+    line-height: 1.85;
+    color: #33354d;
+  }
+
+  .finishing-box p {
+    margin-bottom: 14px;
+    font-weight: 400;
+  }
+
+  .thank-word {
+    font-weight: 600;
+    color: var(--thank-color);
+  }
+
+  .high-law-view {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--love-color);
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 10px rgba(217, 4, 41, 0.18);
+  }
+
+  /* Final Summary Box */
+  .summary-card {
+    background: #fff8fa;
+    border: 1.5px solid #fecdd3;
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.65;
+    max-height: 310px;
+    overflow-y: auto;
+    margin-bottom: 16px;
+    white-space: pre-wrap;
+  }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast">Pet theke kotha ber koro bara</div>
+
+<div class="container" id="mainCard">
+  <!-- Top Bar with Back Arrow -->
+  <div class="top-bar">
+    <button type="button" id="backBtn" class="back-btn hidden" onclick="goBack()" title="পিছনের পেজে যান">←</button>
+    <span class="page-badge" id="pageIndicator">১ম পেজ</span>
+  </div>
+
+  <!-- PAGE 1 - STEP A -->
+  <div class="screen active" id="step-1a" data-page="১ম পেজ">
+    <p class="main-text">Tumi jodi mon theke answer dite chao tahole samne aagaibe, na hole agaiyo naa please🤧</p>
+    <div class="btn-group">
+      <button type="button" class="btn btn-primary" onclick="goTo('step-1b')">Okey</button>
+    </div>
+  </div>
+
+  <!-- PAGE 1 - STEP B (kosom?) -->
+  <div class="screen" id="step-1b" data-page="১ম পেজ">
+    <h2 style="font-size: 24px; text-align: center;">kosom?</h2>
+    <div class="btn-group" style="justify-content: center;">
+      <button type="button" class="btn btn-primary" onclick="goTo('step-1c')">Yes</button>
+      <button type="button" class="btn btn-secondary" id="noBtn" onclick="handleNoKosom()">No</button>
+    </div>
+    <p class="error-msg" id="noError" style="text-align: center;">No chaple samne jawa jabe na! Yes chapo 🤧</p>
+  </div>
+
+  <!-- PAGE 1 - STEP C (Kar kosom?) -->
+  <div class="screen" id="step-1c" data-page="১ম পেজ">
+    <h2>Kar kosom?</h2>
+    <input type="text" id="kosomInput" placeholder="Ekhaney likho..." autocomplete="off">
+    <p class="error-msg" id="kosomError">Error! Rongu, Sifat ba Sifu dewa jabe na. Onno karo kosom dao!</p>
+    <button type="button" class="btn btn-primary btn-full" onclick="submitKosom()">Submit</button>
+  </div>
+
+  <!-- PAGE 1 - STEP D (Thank You + Let's Go with me) -->
+  <div class="screen" id="step-1d" data-page="১ম পেজ">
+    <div class="big-thank-you">
+      <h1>Thank You</h1>
+      <button type="button" class="btn btn-primary" onclick="goTo('step-2')">Let's Go with me →</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="screen" id="step-2" data-page="২য় পেজ">
+    <h2>Am I coming into your life Or are you?</h2>
+    <div class="btn-group">
+      <button type="button" class="btn btn-secondary" id="optMe" onclick="selectWho('Me')">Me</button>
+      <button type="button" class="btn btn-secondary" id="optYou" onclick="selectWho('You')">You</button>
+    </div>
+
+    <div id="whySection" style="display: none; margin-top: 22px;">
+      <p class="main-text" style="margin-bottom: 10px;">Why did you think so?</p>
+      <textarea id="whyInput" placeholder="Tomar karon ekhane likho..."></textarea>
+      <p class="error-msg" id="whyError">Please karon ta likhe tarpor Submit koro.</p>
+      <button type="button" class="btn btn-primary btn-full" onclick="submitPage2()">Submit</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3 - STEP A (Sorry + Korbo?) -->
+  <div class="screen" id="step-3a" data-page="৩য় পেজ">
+    <div class="quote-box">
+      <p class="main-text" style="margin-bottom: 6px;">"First Of All Extremely Sorry mathai aslo tai jigesh krlam, hurt korar kono icche nei amr"</p>
+      <div class="korbo-trigger" onclick="revealKorboOptions()">Korbo?</div>
+    </div>
+
+    <div id="korboOptions" style="display: none; margin-top: 18px;">
+      <div class="btn-group" style="flex-direction: column;">
+        <button type="button" class="btn btn-primary" onclick="chooseKorbo('Accha Koro')">1. Accha Koro</button>
+        <button type="button" class="btn btn-secondary" onclick="chooseKorbo('Ami ekhanei theme jete chai')">2. Ami ekhanei theme jete chai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3 - STEP B (Math / 143 Riddle) -->
+  <div class="screen" id="step-3b" data-page="৩য় পেজ">
+    <span class="highlight-badge">Ans dao</span>
+    <p class="sub-text" style="font-weight: 500; color: #2b2d42;">
+      তুমি আমার সাথে ডেটে গেলে, সেখানে আমরা কিছু খেলাম, আড্ডা দিলাম, এরপর বিল আসলো আমি বিল দিতে যাচ্ছি তুমি তখন বললে যে না তুমি কিছু দিবে। এরপর বললাম কত দিবে? তুমি বললে যে 20% দিবে। এরপর দেখলাম টোটাল বিল আসলো 715 টাকা। তাহলে তুমি কত টাকা দিবে?
+    </p>
+    <input type="text" id="riddleInput" placeholder="Sothik ans likho..." oninput="checkRiddleAutoRongu()" autocomplete="off">
+    <p class="error-msg" id="riddleError">Sothik ans na dile samne jawa jabe na!</p>
+    <button type="button" class="btn btn-primary btn-full" onclick="submitRiddle()">Submit</button>
+  </div>
+
+  <!-- PAGE 4 - STEP A -->
+  <div class="screen" id="step-4a" data-page="৪র্থ পেজ">
+    <h2>Jani ami Ei boshor tumi onk kisu hariyeso jeita tmi chao nii, tobe emn ki peyeco jeitao tmi chao nii?</h2>
+    <textarea id="page4Input" placeholder="Tomar uttor ekhane likho..."></textarea>
+    <p class="error-msg" id="page4Error">Age kichu likho tarpor Submit koro!</p>
+    <button type="button" class="btn btn-primary btn-full" onclick="submitPage4()">Submit</button>
+  </div>
+
+  <!-- PAGE 4 - STEP B (Thank You Bara) -->
+  <div class="screen" id="step-4b" data-page="৪র্থ পেজ">
+    <div class="big-thank-you">
+      <h1>Thank You Bara</h1>
+      <button type="button" class="btn btn-primary" onclick="goTo('step-5')">Next Page →</button>
+    </div>
+  </div>
+
+  <!-- PAGE 5 (Envelope Letter - Min 100 Words) -->
+  <div class="screen" id="step-5" data-page="৫ম পেজ">
+    <div class="poem-box">Ekta cithi likho
+Not love letter
+Ja icce tai
+khap valoo, amr proti kono rag, amr kono bad habit
+Anything
+Cithir moto kore khame dite to parbe na tai ekhanei dao
+tatei hobe
+Mon deowa lagbe na</div>
+
+    <div class="envelope-wrapper">
+      <div class="envelope-flap"></div>
+      <span class="envelope-label">✉️ Write</span>
+      <textarea id="letterInput" placeholder="Tomar moner kotha likhte thako (minimum 100 words)..." oninput="updateWordCount()"></textarea>
+      <div class="word-counter">
+        <span>Minimum: 100 words</span>
+        <span id="wordCountDisplay">0 / 100 words</span>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-full" onclick="submitLetter()">Submit</button>
+  </div>
+
+  <!-- PAGE 6 (Finishing) -->
+  <div class="screen" id="step-6" data-page="৬ষ্ঠ পেজ">
+    <div class="finishing-box">
+      <p>Before the year ends♡</p>
+      <p>Just wanna tell you, <span class="thank-word">thank</span> you for coming into my life.</p>
+      <p>
+        <span class="thank-word">Thank</span> you for actually making me smile,
+        <span class="thank-word">Thank</span> you for not being so understanding,
+        <span class="thank-word">Thank</span> you for not being my biggest good supporter and
+        <span class="thank-word">Thank</span> you for not caring about me hahahaha...
+      </p>
+      <p>But I really appreciate you so much.</p>
+      <p>I found you, and Maybe you are what I've always wanted &lt;3</p>
+      <div><span class="high-law-view">High Law View</span></div>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-full" onclick="finishAndShowResponses()">Thank You</button>
+  </div>
+
+  <!-- FINAL SUMMARY / RESPONSE DELIVERY PAGE -->
+  <div class="screen" id="step-final" data-page="সমাপ্তি">
+    <h2 style="text-align: center; color: var(--primary);">সব উত্তর জমা হয়েছে ♡</h2>
+    <p class="sub-text" style="text-align: center; font-size: 14px;">নিচের বাটনে ক্লিক করে সব উত্তর কপি করে পাঠিয়ে দাও:</p>
+    <div class="summary-card" id="summaryText"></div>
+    <button type="button" class="btn btn-primary btn-full" onclick="copyAllAnswers()">📋 সব উত্তর Copy করো</button>
+    <button type="button" class="btn btn-secondary btn-full" style="margin-top: 10px;" onclick="shareWhatsApp()">💬 WhatsApp-এ পাঠাও</button>
+  </div>
+</div>
+
+<script>
+  // Navigation History Stack
+  const historyStack = ['step-1a'];
+
+  // Collected Answers State
+  const userAnswers = {
+    karKosom: '',
+    whoComing: '',
+    whyThoughtSo: '',
+    korboChoice: '',
+    riddleAnswer: '',
+    page4Answer: '',
+    letter: ''
+  };
+
+  function showScreen(screenId, pushToHistory = true) {
+    document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+    const target = document.getElementById(screenId);
+    if (!target) return;
+
+    target.classList.add('active');
+    document.getElementById('pageIndicator').textContent = target.getAttribute('data-page') || '';
+
+    if (pushToHistory && historyStack[historyStack.length - 1] !== screenId) {
+      historyStack.push(screenId);
+    }
+
+    const backBtn = document.getElementById('backBtn');
+    if (historyStack.length > 1) {
+      backBtn.classList.remove('hidden');
+    } else {
+      backBtn.classList.add('hidden');
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goTo(screenId) {
+    showScreen(screenId, true);
+  }
+
+  function goBack() {
+    if (historyStack.length > 1) {
+      historyStack.pop();
+      const prevScreen = historyStack[historyStack.length - 1];
+      showScreen(prevScreen, false);
+    }
+  }
+
+  function triggerShake(elementId) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    el.classList.remove('shake');
+    void el.offsetWidth;
+    el.classList.add('shake');
+  }
+
+  // Page 1 Logic
+  function handleNoKosom() {
+    document.getElementById('noError').classList.add('show');
+    triggerShake('noBtn');
+  }
+
+  function submitKosom() {
+    const input = document.getElementById('kosomInput').value.trim();
+    const err = document.getElementById('kosomError');
+    const forbidden = ['rongu', 'sifat', 'sifu'];
+
+    if (!input) {
+      err.textContent = 'Kar kosom sheta age likho!';
+      err.classList.add('show');
+      triggerShake('kosomInput');
+      return;
+    }
+
+    const lower = input.toLowerCase();
+    const hasForbidden = forbidden.some(name => lower.includes(name));
+
+    if (hasForbidden) {
+      err.textContent = 'Error! Rongu, Sifat, Sifu lekha jabe na!';
+      err.classList.add('show');
+      triggerShake('kosomInput');
+      return;
+    }
+
+    err.classList.remove('show');
+    userAnswers.karKosom = input;
+    goTo('step-1d');
+  }
+
+  // Page 2 Logic
+  function selectWho(choice) {
+    userAnswers.whoComing = choice;
+    document.getElementById('optMe').classList.toggle('selected', choice === 'Me');
+    document.getElementById('optYou').classList.toggle('selected', choice === 'You');
+    document.getElementById('whySection').style.display = 'block';
+  }
+
+  function submitPage2() {
+    const whyVal = document.getElementById('whyInput').value.trim();
+    const err = document.getElementById('whyError');
+    if (!whyVal) {
+      err.classList.add('show');
+      triggerShake('whyInput');
+      return;
+    }
+    err.classList.remove('show');
+    userAnswers.whyThoughtSo = whyVal;
+    goTo('step-3a');
+  }
+
+  // Page 3 Logic
+  function revealKorboOptions() {
+    document.getElementById('korboOptions').style.display = 'block';
+  }
+
+  function chooseKorbo(choice) {
+    userAnswers.korboChoice = choice;
+    goTo('step-3b');
+  }
+
+  function isCorrectRiddleValue(rawVal) {
+    const cleaned = rawVal.toLowerCase().replace(/\s*rongu\s*$/i, '').trim();
+    const normalizedSpaces = cleaned.replace(/\s+/g, ' ');
+    return (
+      normalizedSpaces === '143' ||
+      normalizedSpaces === '1 4 3' ||
+      normalizedSpaces === 'one hundred forty three' ||
+      normalizedSpaces === 'one hundred and forty three' ||
+      normalizedSpaces === 'one hundred forty-three'
+    );
+  }
+
+  function checkRiddleAutoRongu() {
+    const inputEl = document.getElementById('riddleInput');
+    const val = inputEl.value;
+    const err = document.getElementById('riddleError');
+
+    if (isCorrectRiddleValue(val)) {
+      err.classList.remove('show');
+      const baseAns = val.replace(/\s*rongu\s*$/i, '').trim();
+      if (!/rongu$/i.test(val.trim())) {
+        inputEl.value = baseAns + ' Rongu';
+      }
+    }
+  }
+
+  function submitRiddle() {
+    const inputEl = document.getElementById('riddleInput');
+    const val = inputEl.value.trim();
+    const err = document.getElementById('riddleError');
+
+    if (!isCorrectRiddleValue(val)) {
+      err.classList.add('show');
+      triggerShake('riddleInput');
+      return;
+    }
+
+    if (!/rongu$/i.test(val)) {
+      inputEl.value = val + ' Rongu';
+    }
+
+    err.classList.remove('show');
+    userAnswers.riddleAnswer = inputEl.value.trim();
+    goTo('step-4a');
+  }
+
+  // Page 4 Logic
+  function submitPage4() {
+    const val = document.getElementById('page4Input').value.trim();
+    const err = document.getElementById('page4Error');
+    if (!val) {
+      err.classList.add('show');
+      triggerShake('page4Input');
+      return;
+    }
+    err.classList.remove('show');
+    userAnswers.page4Answer = val;
+    goTo('step-4b');
+  }
+
+  // Page 5 Logic (Word Count >= 100)
+  function getWordCount(text) {
+    const trimmed = text.trim();
+    if (!trimmed) return 0;
+    return trimmed.split(/\s+/).length;
+  }
+
+  function updateWordCount() {
+    const text = document.getElementById('letterInput').value;
+    const count = getWordCount(text);
+    const display = document.getElementById('wordCountDisplay');
+    display.textContent = `${count} / 100 words`;
+    if (count >= 100) {
+      display.classList.add('valid');
+    } else {
+      display.classList.remove('valid');
+    }
+  }
+
+  let toastTimeout;
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  }
+
+  function submitLetter() {
+    const text = document.getElementById('letterInput').value.trim();
+    const count = getWordCount(text);
+    if (count < 100) {
+      showToast('Pet theke kotha ber koro bara');
+      triggerShake('letterInput');
+      return;
+    }
+    userAnswers.letter = text;
+    goTo('step-6');
+  }
+
+  // Page 6 -> Final Summary
+  function buildSummaryText() {
+    return (
+`💌 *All Answers* 💌
+
+1. *Kar kosom:* ${userAnswers.karKosom}
+
+2. *Am I coming into your life Or are you?:* ${userAnswers.whoComing}
+*Why did you think so?:* ${userAnswers.whyThoughtSo}
+
+3. *Korbo? Choice:* ${userAnswers.korboChoice}
+*Date Bill Riddle Ans:* ${userAnswers.riddleAnswer}
+
+4. *Ei boshor na cheyeo ki peyecho?:*
+${userAnswers.page4Answer}
+
+5. *Cithi (Letter):*
+${userAnswers.letter}`
+    );
+  }
+
+  function finishAndShowResponses() {
+    const formatted = buildSummaryText();
+    document.getElementById('summaryText').textContent = formatted;
+    goTo('step-final');
+  }
+
+  function copyAllAnswers() {
+    const text = buildSummaryText();
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('সব উত্তর Copy হয়ে গেছে! এখন পাঠিয়ে দাও ♡');
+    }).catch(() => {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('সব উত্তর Copy হয়ে গেছে! ♡');
+    });
+  }
+
+  function shareWhatsApp() {
+    const text = encodeURIComponent(buildSummaryText());
+    window.open(`https://wa.me/?text=${text}`, '_blank');
+  }
+</script>
+</body>
+</html>
